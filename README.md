@@ -1,65 +1,72 @@
-# Procurement Management System
+# Procurement ERP
 
-A comprehensive procurement and supply chain management application built with Next.js, Supabase, and TypeScript.
+A procurement and supply chain application: suppliers, purchase orders, goods receiving, quality checks, invoices and stock, with a role for each department. Team project built with Next.js, Supabase and TypeScript.
+
+```mermaid
+flowchart LR
+    A["Project"] --> B["Purchase order"] --> C["Goods received"] --> D["Quality check"] --> E["Stock"]
+    D --> F["Invoice"]
+```
 
 ## Features
 
-This application transforms your BPMN workflow into a fully functional procurement system with the following modules:
-
-### 🔐 Authentication & User Management
+### Authentication & User Management
 - Role-based access control (Admin, Buyer, Inventory Manager, Quality Control, Finance, Supplier)
 - Secure email/password authentication with Supabase
 - User profiles with department assignments
 
-### 📊 Dashboard
+### Dashboard
 - Real-time statistics and KPIs
 - Recent orders and projects overview
 - Low stock alerts
 - Activity monitoring
 
-### 📁 Project Management
+### Project Management
 - Create and track procurement projects
 - Multi-status workflow (Draft → Approval → In Progress → Completed)
 - Project assignment to purchase orders
 
-### 📦 Inventory Management
+### Inventory Management
 - Product catalog with SKU tracking
 - Stock level monitoring
 - Automatic reorder alerts
 - Category-based organization
 
-### 🤝 Supplier Management
+### Supplier Management
 - Supplier validation workflow
 - Contact information management
 - Status tracking (Pending → Validated → Active/Suspended)
 - Supplier performance tracking
 
-### 🛒 Purchase Order Processing
+### Purchase Order Processing
 - Multi-item order creation
 - Supplier and project linking
 - Order status workflow
 - Total amount calculations
 - Order history and tracking
 
-### ✅ Quality Control
+### Quality Control
 - Product inspection workflows
 - Quality check documentation
 - Pass/Fail/Conditional results
 - Inspector assignment and tracking
 
-### 💰 Invoice Management
+### Invoice Management
 - Invoice creation and tracking
 - Payment status monitoring
 - Supplier invoice linkage
 - Balance and payment tracking
 
-### 🔄 ERP Integration
+### ERP Integration
 - Automatic sync logging
 - Integration status monitoring
 - Error tracking and reporting
 - Audit trail for all transactions
 
-### 📈 Reports & Analytics
+### Assistant
+- Chat page backed by an n8n workflow, with saved conversations
+
+### Reports & Analytics
 - Comprehensive procurement statistics
 - Order status breakdowns
 - Financial summaries
@@ -103,26 +110,23 @@ All tables have Row Level Security (RLS) enabled for data protection.
 
 1. Clone the repository
 2. Install dependencies:
-   \`\`\`bash
+   ```bash
    npm install
-   \`\`\`
+   ```
 
 3. Set up your Supabase project:
    - Create a new Supabase project
-   - Run the SQL scripts in the `scripts` folder in order:
-     - `001_create_tables.sql`
-     - `002_profile_trigger.sql`
-     - `003_seed_data.sql`
+   - Run the SQL scripts in the `scripts` folder, in numerical order
 
-4. Configure environment variables (already set up in v0):
+4. Create `.env.local` with:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - And other Supabase-related variables
+   - `NEXT_PUBLIC_N8N_WEBHOOK_URL` (only for the chat page)
 
 5. Run the development server:
-   \`\`\`bash
+   ```bash
    npm run dev
-   \`\`\`
+   ```
 
 6. Open [http://localhost:3000](http://localhost:3000)
 
@@ -152,22 +156,6 @@ All tables have Row Level Security (RLS) enabled for data protection.
 - Role-based permissions at the database level
 - Secure session management with Supabase
 
-## Deployment
+## Team
 
-This application is ready to deploy on Vercel:
-
-1. Click "Publish" in the v0 interface
-2. Connect your Supabase project
-3. Ensure all environment variables are set
-4. Deploy!
-
-## Support
-
-For issues or questions:
-- Check the Supabase documentation
-- Review the Next.js 16 documentation
-- Open a support ticket at vercel.com/help
-
-## License
-
-Built with v0 by Vercel - your BPMN workflow transformed into a production-ready application!
+Built by [yassineXYSN](https://github.com/yassineXYSN), [eltouj](https://github.com/eltouj), minazary001, Raayeen-debug and [ChahdBhamza](https://github.com/ChahdBhamza). The first version of the interface was generated with v0, then extended by the team.
